@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Job Openings | Manashvi Talent Solutions</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <div class="loader-overlay" id="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <div class="gradient-bg">
+        <div class="gradient-sphere-1"></div>
+        <div class="gradient-sphere-2"></div>
+    </div>
+
+    <!-- Sticky Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo" onclick="window.location.href='index.html'">
+                Manashvi Talent<span class="logo-dot"></span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About Us</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="jobs.html" class="nav-link active">Jobs</a></li>
+                <li><a href="blog.html" class="nav-link">Insights</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
+                    <svg class="moon-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    <svg class="sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m2.828-9.9a5 5 0 11-7.07 7.07 5 5 0 017.07-7.07z"></path></svg>
+                </button>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <h1 class="page-title">Explore Tech Opportunities</h1>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> &nbsp;/&nbsp; <span>Job Listings</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search & Filter Layout -->
+    <section class="container" style="padding: 60px 20px;">
+        <div class="jobs-layout">
+            
+            <!-- Filters Sidebar -->
+            <aside class="filter-sidebar">
+                <div class="filter-group">
+                    <h3 class="filter-title">Filter by Location</h3>
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="filter-location" value="Remote"> Remote
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="filter-location" value="Delhi"> Delhi
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="filter-location" value="Bangalore"> Bangalore
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="filter-location" value="Hyderabad"> Hyderabad
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="filter-location" value="Pune"> Pune
+                    </label>
+                </div>
+                
+                <div class="filter-group">
+                    <h3 class="filter-title">Job Type</h3>
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="filter-type" value="Full-time"> Full-Time
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="filter-type" value="Contract"> Contract
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="filter-type" value="Part-time"> Part-Time
+                    </label>
+                </div>
+                
+                <div class="filter-group">
+                    <h3 class="filter-title">Experience Level</h3>
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="filter-experience" value="Entry"> Entry Level
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="filter-experience" value="Mid"> Mid Level
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="filter-experience" value="Senior"> Senior Level
+                    </label>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main>
+                <!-- Search Box -->
+                <div class="search-jobs-bar">
+                    <div class="search-input-wrapper">
+                        <input type="text" id="search-input" placeholder="Search by job title, skills, or company keywords...">
+                    </div>
+                    <button class="btn btn-primary" id="search-btn" style="padding:12px 28px;">Search</button>
+                </div>
+
+                <!-- Active Listings Container -->
+                <div class="jobs-grid" id="jobs-container">
+                    <!-- Dynamically populated by jobs.js -->
+                </div>
+
+                <!-- Pager Pagination -->
+                <div class="pagination" id="pagination-container">
+                    <!-- Dynamically populated by jobs.js -->
+                </div>
+            </main>
+
+        </div>
+    </section>
+
+    <!-- Detail & Application Modal Overlay -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-content">
+            <!-- Populated dynamically -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <div class="logo">Manashvi Talent<span class="logo-dot"></span></div>
+                <p class="footer-desc">A premium IT recruitment partner connecting world-class developers with progressive technology projects.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon">LN</a>
+                    <a href="#" class="social-icon">TW</a>
+                    <a href="#" class="social-icon">GH</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="footer-title">For Candidates</h4>
+                <ul class="footer-links">
+                    <li><a href="jobs.html">Search Jobs</a></li>
+                    <li><a href="candidates.html">Candidate Workspace</a></li>
+                    <li><a href="login.html">Login Portal</a></li>
+                    <li><a href="blog.html">Interview Guides</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">For Employers</h4>
+                <ul class="footer-links">
+                    <li><a href="employers.html">Post a Job</a></li>
+                    <li><a href="services.html">Staffing Services</a></li>
+                    <li><a href="contact.html">Request Sourcing</a></li>
+                    <li><a href="about.html">Recruitment Timeline</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Office Contacts</h4>
+                <ul class="footer-contact">
+                    <li>📍 Connaught Place, New Delhi, 110001</li>
+                    <li>✉️ info@manashvitalent.in</li>
+                    <li>📞 +91 11 4050 9988</li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>&copy; 2026 Manashvi Talent Solutions. All rights reserved.</span>
+            <span>Made with precision for modern tech hiring.</span>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/jobs.js"></script>
+    <script>
+        // Init Jobs Filtering Actions
+        document.addEventListener('DOMContentLoaded', () => {
+            initSearchPage();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In | Manashvi Talent Solutions</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <div class="loader-overlay" id="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <div class="gradient-bg">
+        <div class="gradient-sphere-1"></div>
+        <div class="gradient-sphere-2"></div>
+    </div>
+
+    <!-- Sticky Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo" onclick="window.location.href='index.html'">
+                Manashvi Talent<span class="logo-dot"></span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About Us</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="jobs.html" class="nav-link">Jobs</a></li>
+                <li><a href="blog.html" class="nav-link">Insights</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
+                    <svg class="moon-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    <svg class="sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m2.828-9.9a5 5 0 11-7.07 7.07 5 5 0 017.07-7.07z"></path></svg>
+                </button>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Login Content Area -->
+    <section class="container" style="min-height:90vh;display:flex;align-items:center;justify-content:center;padding:120px 20px 60px 20px;">
+        <div class="glass-card" style="width:100%;max-width:440px;text-align:center;">
+            
+            <div class="logo" style="justify-content:center;margin-bottom:10px;">Manashvi Talent<span class="logo-dot"></span></div>
+            <h2 style="font-family:var(--font-heading);font-weight:700;margin-bottom:25px;">Welcome Back</h2>
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" id="login-email" class="form-control" placeholder="john@example.com" required>
+                </div>
+                <div class="form-group">
+                    <div style="display:flex;justify-content:between;width:100%;margin-bottom:8px;">
+                        <label class="form-label" style="margin-bottom:0;">Password</label>
+                        <a href="#" style="font-size:0.8rem;color:var(--primary);margin-left:auto;" onclick="event.preventDefault(); window.showToast('Reset link simulated. Check local console.');">Forgot Password?</a>
+                    </div>
+                    <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;margin-top:10px;">Sign In</button>
+            </form>
+
+            <div style="margin-top:20px;font-size:0.9rem;color:var(--text-secondary);">
+                Don't have an account? <a href="register.html" style="color:var(--primary);font-weight:600;">Register Here</a>
+            </div>
+
+            <!-- Testing Quick Fill Helper -->
+            <div style="margin-top:30px;padding-top:20px;border-top:1px solid var(--border-color);text-align:left;">
+                <div style="font-size:0.8rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">Quick-Fill Credentials (Testing):</div>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                    <button class="btn btn-secondary btn-sm" onclick="quickFill('candidate@manashvitalent.in', 'candidate123')" style="font-size:0.75rem;padding:6px;width:100%;justify-content:flex-start;">👤 Candidate (Jane Doe)</button>
+                    <button class="btn btn-secondary btn-sm" onclick="quickFill('employer@manashvitalent.in', 'employer123')" style="font-size:0.75rem;padding:6px;width:100%;justify-content:flex-start;">🏢 Employer (Saroja Beedam)</button>
+                    <button class="btn btn-secondary btn-sm" onclick="quickFill('admin@manashvitalent.in', 'admin123')" style="font-size:0.75rem;padding:6px;width:100%;justify-content:flex-start;">💼 Admin / Recruiter Dashboard</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <div class="logo">Manashvi Talent<span class="logo-dot"></span></div>
+                <p class="footer-desc">A premium IT recruitment partner connecting world-class developers with progressive technology projects.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon">LN</a>
+                    <a href="#" class="social-icon">TW</a>
+                    <a href="#" class="social-icon">GH</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="footer-title">For Candidates</h4>
+                <ul class="footer-links">
+                    <li><a href="jobs.html">Search Jobs</a></li>
+                    <li><a href="candidates.html">Candidate Workspace</a></li>
+                    <li><a href="login.html">Login Portal</a></li>
+                    <li><a href="blog.html">Interview Guides</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">For Employers</h4>
+                <ul class="footer-links">
+                    <li><a href="employers.html">Post a Job</a></li>
+                    <li><a href="services.html">Staffing Services</a></li>
+                    <li><a href="contact.html">Request Sourcing</a></li>
+                    <li><a href="about.html">Recruitment Timeline</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Office Contacts</h4>
+                <ul class="footer-contact">
+                    <li>📍 Connaught Place, New Delhi, 110001</li>
+                    <li>✉️ info@manashvitalent.in</li>
+                    <li>📞 +91 11 4050 9988</li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>&copy; 2026 Manashvi Talent Solutions. All rights reserved.</span>
+            <span>Made with precision for modern tech hiring.</span>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        function quickFill(email, pwd) {
+            document.getElementById('login-email').value = email;
+            document.getElementById('login-password').value = pwd;
+            window.showToast("Credentials pre-filled! Click Sign In.");
+        }
+
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const pwd = document.getElementById('login-password').value;
+            
+            const result = loginUser(email, pwd);
+            if (result.success) {
+                window.showToast(`Logged in as: ${result.user.name}`);
+                
+                // Redirect based on role
+                setTimeout(() => {
+                    if (result.user.role === 'admin') {
+                        window.location.href = 'dashboard.html';
+                    } else if (result.user.role === 'employer') {
+                        window.location.href = 'employers.html';
+                    } else {
+                        window.location.href = 'candidates.html';
+                    }
+                }, 800);
+            } else {
+                window.showToast(result.message);
+            }
+        });
+    </script>
+</body>
+</html>

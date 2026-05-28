@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Workspace | Manashvi Talent Solutions</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <div class="loader-overlay" id="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <div class="gradient-bg">
+        <div class="gradient-sphere-1"></div>
+        <div class="gradient-sphere-2"></div>
+    </div>
+
+    <!-- Sticky Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo" onclick="window.location.href='index.html'">
+                Manashvi Talent<span class="logo-dot"></span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About Us</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="jobs.html" class="nav-link">Jobs</a></li>
+                <li><a href="blog.html" class="nav-link">Insights</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
+                    <svg class="moon-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    <svg class="sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m2.828-9.9a5 5 0 11-7.07 7.07 5 5 0 017.07-7.07z"></path></svg>
+                </button>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <h1 class="page-title">Candidate Workspace</h1>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> &nbsp;/&nbsp; <span>Candidate Panel</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Candidate Portal Dashboard -->
+    <section class="container" style="padding: 60px 20px;">
+        <div class="portal-layout">
+            
+            <!-- Workspace Sidebar -->
+            <aside class="portal-sidebar">
+                <div class="portal-user-profile">
+                    <div class="user-avatar-upload">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&h=150&q=80" alt="Avatar" id="candidate-avatar">
+                    </div>
+                    <h3 id="candidate-display-name" style="font-family:var(--font-heading);font-weight:700;">Candidate User</h3>
+                    <span style="font-size:0.85rem;color:var(--text-muted);">Verified Candidate Profile</span>
+                </div>
+                
+                <!-- Profile Completion Meter -->
+                <div style="text-align:center;padding:15px;background:var(--bg-main);border-radius:var(--radius-sm);border:1px solid var(--border-color);">
+                    <div style="font-weight:600;font-size:0.9rem;margin-bottom:8px;">Profile Completion</div>
+                    <div style="position:relative;width:80px;height:80px;margin:0 auto;display:flex;align-items:center;justify-content:center;">
+                        <svg width="80" height="80" style="transform: rotate(-90deg);">
+                            <circle cx="40" cy="40" r="32" stroke="var(--border-color)" stroke-width="6" fill="none" />
+                            <circle cx="40" cy="40" r="32" stroke="var(--primary)" stroke-width="6" fill="none" stroke-dasharray="201" stroke-dashoffset="60" id="profile-progress-circle" />
+                        </svg>
+                        <span id="profile-progress-text" style="position:absolute;font-size:0.95rem;font-weight:700;color:var(--text-primary);">70%</span>
+                    </div>
+                </div>
+
+                <div class="portal-menu">
+                    <div class="portal-menu-item active" onclick="switchPortalTab('profile')">👤 Profile Details</div>
+                    <div class="portal-menu-item" onclick="switchPortalTab('resume')">📄 Resume Parser</div>
+                    <div class="portal-menu-item" onclick="switchPortalTab('applications')">📋 Applied Jobs</div>
+                    <div class="portal-menu-item" onclick="switchPortalTab('saved')">⭐ Saved Openings</div>
+                </div>
+            </aside>
+
+            <!-- Workspace Main Content -->
+            <main class="portal-content">
+                
+                <!-- Tab 1: Profile Details -->
+                <div id="tab-profile" class="portal-tab-content active glass-card">
+                    <h2 style="font-family:var(--font-heading);margin-bottom:20px;">Personal Information</h2>
+                    <form id="profile-details-form">
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" id="prof-name" class="form-control" placeholder="Jane Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" id="prof-email" class="form-control" disabled>
+                            <span style="font-size:0.8rem;color:var(--text-muted);">Email address cannot be changed.</span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number</label>
+                            <input type="text" id="prof-phone" class="form-control" placeholder="+91 99887 76655">
+                        </div>
+                        
+                        <!-- Skills tag manager -->
+                        <div class="form-group">
+                            <label class="form-label">Skill Tag Tags</label>
+                            <div style="display:flex;gap:10px;margin-bottom:10px;">
+                                <input type="text" id="new-skill-input" class="form-control" placeholder="e.g. React, Node.js">
+                                <button type="button" class="btn btn-secondary" onclick="addNewSkillTag()">Add</button>
+                            </div>
+                            <div id="skills-tags-container" style="display:flex;gap:8px;flex-wrap:wrap;">
+                                <!-- Tag tokens populated -->
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="margin-top:15px;">Update Profile Details</button>
+                    </form>
+                </div>
+
+                <!-- Tab 2: Resume Parser dropzone -->
+                <div id="tab-resume" class="portal-tab-content glass-card" style="display:none;">
+                    <h2 style="font-family:var(--font-heading);margin-bottom:10px;">AI Resume Parsing Hub</h2>
+                    <p style="color:var(--text-secondary);font-size:0.95rem;margin-bottom:25px;">Upload or drop your resume. Our parser simulator will extract matching developer skills tags and update your candidate profile instantly.</p>
+                    
+                    <div class="dropzone" id="resume-dropzone">
+                        <div class="dropzone-icon">☁️</div>
+                        <h3>Drag & Drop Resume File Here</h3>
+                        <p style="color:var(--text-muted);font-size:0.85rem;margin-top:5px;">Supports PDF, DOCX, TXT formats (Max size: 5MB)</p>
+                        <input type="file" id="resume-file-input" style="display:none;">
+                    </div>
+                    
+                    <div id="parse-result-panel" style="margin-top:30px;display:none;">
+                        <h4 style="font-weight:600;margin-bottom:8px;">Parsed Result Sourcing:</h4>
+                        <div id="parse-status-log" style="font-family:monospace;font-size:0.9rem;color:var(--primary);margin-bottom:10px;">
+                            No parsing activities...
+                        </div>
+                        <div id="parsed-skills-box" style="display:flex;gap:8px;flex-wrap:wrap;">
+                            <!-- Parsed skills list -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Applied Jobs -->
+                <div id="tab-applications" class="portal-tab-content glass-card" style="display:none;">
+                    <h2 style="font-family:var(--font-heading);margin-bottom:20px;">Submitted Job Applications</h2>
+                    <div class="dashboard-table-wrapper">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Role Title</th>
+                                    <th>Employer</th>
+                                    <th>Submitted Date</th>
+                                    <th>Assess Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="candidate-apps-tbody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab 4: Saved Jobs -->
+                <div id="tab-saved" class="portal-tab-content glass-card" style="display:none;">
+                    <h2 style="font-family:var(--font-heading);margin-bottom:20px;">Saved Bookmarked Openings</h2>
+                    <div class="jobs-grid" id="saved-jobs-container">
+                        <!-- Bookmarked cards -->
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <div class="logo">Manashvi Talent<span class="logo-dot"></span></div>
+                <p class="footer-desc">A premium IT recruitment partner connecting world-class developers with progressive technology projects.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon">LN</a>
+                    <a href="#" class="social-icon">TW</a>
+                    <a href="#" class="social-icon">GH</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="footer-title">For Candidates</h4>
+                <ul class="footer-links">
+                    <li><a href="jobs.html">Search Jobs</a></li>
+                    <li><a href="candidates.html">Candidate Workspace</a></li>
+                    <li><a href="login.html">Login Portal</a></li>
+                    <li><a href="blog.html">Interview Guides</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">For Employers</h4>
+                <ul class="footer-links">
+                    <li><a href="employers.html">Post a Job</a></li>
+                    <li><a href="services.html">Staffing Services</a></li>
+                    <li><a href="contact.html">Request Sourcing</a></li>
+                    <li><a href="about.html">Recruitment Timeline</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Office Contacts</h4>
+                <ul class="footer-contact">
+                    <li>📍 Connaught Place, New Delhi, 110001</li>
+                    <li>✉️ info@manashvitalent.in</li>
+                    <li>📞 +91 11 4050 9988</li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>&copy; 2026 Manashvi Talent Solutions. All rights reserved.</span>
+            <span>Made with precision for modern tech hiring.</span>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/jobs.js"></script>
+    <script>
+        let candidateUser = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initCandidateSession();
+            setupDropzone();
+        });
+
+        function initCandidateSession() {
+            // Auto login mock candidate if session is empty for testing ease
+            let session = JSON.parse(localStorage.getItem('currentUser'));
+            if (!session || session.role !== 'candidate') {
+                // Pre-fill a candidate login session
+                const defaultCandidate = {
+                    email: "candidate@manashvitalent.in",
+                    name: "Jane Doe",
+                    phone: "+91 99887 76655",
+                    role: "candidate",
+                    skills: ["React", "CSS", "JavaScript"],
+                    resume: "Jane_Resume_Developer.pdf"
+                };
+                localStorage.setItem('currentUser', JSON.stringify(defaultCandidate));
+                session = defaultCandidate;
+            }
+            
+            candidateUser = session;
+            
+            // Sync values to UI
+            document.getElementById('candidate-display-name').textContent = candidateUser.name;
+            document.getElementById('prof-name').value = candidateUser.name;
+            document.getElementById('prof-email').value = candidateUser.email;
+            document.getElementById('prof-phone').value = candidateUser.phone || '';
+            
+            renderSkillsTags();
+            updateCompletionMeter();
+            renderAppliedJobs();
+            renderSavedJobs();
+        }
+
+        // Tab Switching
+        function switchPortalTab(tabName) {
+            document.querySelectorAll('.portal-tab-content').forEach(tab => {
+                tab.style.display = 'none';
+            });
+            document.getElementById(`tab-${tabName}`).style.display = 'block';
+            
+            // Sync active sidebar links
+            const menuItems = document.querySelectorAll('.portal-menu-item');
+            menuItems.forEach(item => item.classList.remove('active'));
+            
+            const activeIdx = ['profile', 'resume', 'applications', 'saved'].indexOf(tabName);
+            if (activeIdx > -1) {
+                menuItems[activeIdx].classList.add('active');
+            }
+        }
+
+        // Skill Tag Manager
+        function renderSkillsTags() {
+            const container = document.getElementById('skills-tags-container');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            candidateUser.skills.forEach(skill => {
+                const tag = document.createElement('span');
+                tag.className = 'job-tag';
+                tag.style.display = 'inline-flex';
+                tag.style.alignItems = 'center';
+                tag.style.gap = '5px';
+                tag.style.padding = '4px 10px';
+                tag.innerHTML = `
+                    ${skill} 
+                    <span onclick="removeSkillTag('${skill}')" style="cursor:pointer;font-weight:bold;color:var(--text-muted);">&times;</span>
+                `;
+                container.appendChild(tag);
+            });
+        }
+
+        function addNewSkillTag() {
+            const input = document.getElementById('new-skill-input');
+            const skill = input.value.trim();
+            if (skill && !candidateUser.skills.includes(skill)) {
+                candidateUser.skills.push(skill);
+                input.value = '';
+                updateCandidateProfile(candidateUser);
+                renderSkillsTags();
+                updateCompletionMeter();
+                window.showToast(`Added skill: ${skill}`);
+            }
+        }
+
+        function removeSkillTag(skill) {
+            candidateUser.skills = candidateUser.skills.filter(s => s !== skill);
+            updateCandidateProfile(candidateUser);
+            renderSkillsTags();
+            updateCompletionMeter();
+            window.showToast(`Removed skill: ${skill}`);
+        }
+
+        // Gauge Meter Update
+        function updateCompletionMeter() {
+            const progress = getProfileCompletion(candidateUser);
+            
+            const progressCircle = document.getElementById('profile-progress-circle');
+            const progressText = document.getElementById('profile-progress-text');
+            
+            if (progressText) progressText.textContent = `${progress}%`;
+            
+            if (progressCircle) {
+                // Circumference is 2 * pi * r (2 * 3.14 * 32 = 201)
+                const offset = 201 - (progress / 100) * 201;
+                progressCircle.setAttribute('stroke-dashoffset', offset);
+            }
+        }
+
+        // Profile Form Submit
+        document.getElementById('profile-details-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            candidateUser.name = document.getElementById('prof-name').value;
+            candidateUser.phone = document.getElementById('prof-phone').value;
+            
+            const success = updateCandidateProfile(candidateUser);
+            if (success) {
+                document.getElementById('candidate-display-name').textContent = candidateUser.name;
+                updateCompletionMeter();
+                window.showToast("Personal profile details updated!");
+            }
+        });
+
+        // Resume Dropzone Simulation
+        function setupDropzone() {
+            const dropzone = document.getElementById('resume-dropzone');
+            const fileInput = document.getElementById('resume-file-input');
+            
+            if (!dropzone) return;
+            
+            dropzone.addEventListener('click', () => fileInput.click());
+            
+            dropzone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropzone.classList.add('dragover');
+            });
+            
+            dropzone.addEventListener('dragleave', () => {
+                dropzone.classList.remove('dragover');
+            });
+            
+            dropzone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropzone.classList.remove('dragover');
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    processUploadedResume(files[0]);
+                }
+            });
+            
+            fileInput.addEventListener('change', () => {
+                if (fileInput.files.length > 0) {
+                    processUploadedResume(fileInput.files[0]);
+                }
+            });
+        }
+
+        function processUploadedResume(file) {
+            const resultPanel = document.getElementById('parse-result-panel');
+            const log = document.getElementById('parse-status-log');
+            const skillsBox = document.getElementById('parsed-skills-box');
+            
+            resultPanel.style.display = 'block';
+            log.textContent = `Reading ${file.name}...`;
+            skillsBox.innerHTML = '';
+            
+            setTimeout(() => {
+                log.textContent = `Parsing file token nodes...`;
+                
+                setTimeout(() => {
+                    // Get parsed skills based on file name contents
+                    const skills = parseMockResume(file.name);
+                    log.textContent = `Completed! Extracted ${skills.length} matching developer skill tags. Profile synced.`;
+                    
+                    // Merge skills into candidate
+                    skills.forEach(skill => {
+                        if (!candidateUser.skills.includes(skill)) {
+                            candidateUser.skills.push(skill);
+                        }
+                    });
+                    
+                    candidateUser.resume = file.name;
+                    updateCandidateProfile(candidateUser);
+                    
+                    // Render UI
+                    renderSkillsTags();
+                    updateCompletionMeter();
+                    
+                    skills.forEach(s => {
+                        const tag = document.createElement('span');
+                        tag.className = 'job-tag';
+                        tag.style.borderColor = 'var(--primary)';
+                        tag.textContent = `+ ${s}`;
+                        skillsBox.appendChild(tag);
+                    });
+                    
+                    window.showToast("Resume parsed and skills added to profile!");
+                }, 1000);
+            }, 800);
+        }
+
+        // Render Applied Jobs list
+        function renderAppliedJobs() {
+            const tableBody = document.getElementById('candidate-apps-tbody');
+            if (!tableBody) return;
+            
+            const applications = JSON.parse(localStorage.getItem('applications')) || [];
+            
+            // Filter applications by candidate email
+            const myApps = applications.filter(a => a.candidateEmail === candidateUser.email);
+            
+            tableBody.innerHTML = '';
+            
+            if (myApps.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="4" style="text-align:center;padding:25px;color:var(--text-muted);">
+                            You haven't submitted any job applications yet.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            myApps.forEach(app => {
+                const tr = document.createElement('tr');
+                let badgeClass = 'badge-applied';
+                if (app.status === 'Interview Scheduled') badgeClass = 'badge-interview';
+                if (app.status === 'Shortlisted') badgeClass = 'badge-shortlisted';
+                if (app.status === 'Offered') badgeClass = 'badge-offered';
+                if (app.status === 'Rejected') badgeClass = 'badge-rejected';
+                
+                tr.innerHTML = `
+                    <td><strong>${app.jobTitle}</strong></td>
+                    <td>${app.company || 'Global Tech'}</td>
+                    <td>${app.applyDate}</td>
+                    <td><span class="badge-status ${badgeClass}">${app.status}</span></td>
+                `;
+                tableBody.appendChild(tr);
+            });
+        }
+
+        // Render Bookmarked Jobs
+        function renderSavedJobs() {
+            const container = document.getElementById('saved-jobs-container');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            const savedIds = JSON.parse(localStorage.getItem('savedJobs')) || [];
+            const jobs = JSON.parse(localStorage.getItem('jobs')) || [];
+            
+            const mySavedJobs = jobs.filter(j => savedIds.includes(j.id));
+            
+            if (mySavedJobs.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align:center;padding:30px;color:var(--text-muted);grid-column: 1 / -1;">
+                        No saved openings found. Browse jobs and bookmark them!
+                    </div>
+                `;
+                return;
+            }
+            
+            mySavedJobs.forEach(job => {
+                const card = document.createElement('div');
+                card.className = 'glass-card job-card';
+                card.innerHTML = `
+                    <div class="job-meta-main">
+                        <span class="job-company">${job.company}</span>
+                        <h3 class="job-title" style="font-size:1.15rem;">${job.title}</h3>
+                        <div style="font-size:0.8rem;color:var(--text-secondary);margin:5px 0;">📍 ${job.location} | 💼 ${job.type}</div>
+                    </div>
+                    <div class="job-details-right">
+                        <span class="job-salary" style="font-size:0.95rem;">${job.salary}</span>
+                        <button class="btn btn-primary btn-sm" onclick="openSavedJobDetails('${job.id}')">Apply</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function openSavedJobDetails(jobId) {
+            // Redirect to jobs page and auto-trigger apply modal
+            window.location.href = `jobs.html?apply=${jobId}`;
+        }
+    </script>
+</body>
+</html>

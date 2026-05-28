@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employer Workspace | Manashvi Talent Solutions</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <div class="loader-overlay" id="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <div class="gradient-bg">
+        <div class="gradient-sphere-1"></div>
+        <div class="gradient-sphere-2"></div>
+    </div>
+
+    <!-- Sticky Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo" onclick="window.location.href='index.html'">
+                Manashvi Talent<span class="logo-dot"></span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About Us</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="jobs.html" class="nav-link">Jobs</a></li>
+                <li><a href="blog.html" class="nav-link">Insights</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
+                    <svg class="moon-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    <svg class="sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m2.828-9.9a5 5 0 11-7.07 7.07 5 5 0 017.07-7.07z"></path></svg>
+                </button>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <h1 class="page-title">Employer Workspace</h1>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> &nbsp;/&nbsp; <span>Employer Panel</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Employer Portal Panel -->
+    <section class="container" style="padding: 60px 20px;">
+        <div class="portal-layout">
+            
+            <!-- Sidebar Navigation -->
+            <aside class="portal-sidebar">
+                <div class="portal-user-profile" style="text-align:center;">
+                    <div style="font-size:3.5rem;margin-bottom:10px;">🏢</div>
+                    <h3 id="employer-display-company" style="font-family:var(--font-heading);font-weight:700;">Manashvi Talent Solutions</h3>
+                    <span id="employer-display-name" style="font-size:0.85rem;color:var(--text-muted);">Saroja Beedam</span>
+                </div>
+                
+                <div class="portal-menu">
+                    <div class="portal-menu-item active" onclick="switchEmployerTab('post')">📝 Post a New Job</div>
+                    <div class="portal-menu-item" onclick="switchEmployerTab('manage')">💼 Manage Postings</div>
+                    <div class="portal-menu-item" onclick="switchEmployerTab('applicants')">👥 View Applicants</div>
+                </div>
+            </aside>
+
+            <!-- Main Portal Panels -->
+            <main class="portal-content">
+                
+                <!-- Tab 1: Post a Job -->
+                <div id="tab-post" class="portal-tab-content active glass-card">
+                    <h2 style="font-family:var(--font-heading);margin-bottom:20px;">Publish an IT Requirement</h2>
+                    <form id="post-job-form">
+                        <div class="form-group">
+                            <label class="form-label">Job Title</label>
+                            <input type="text" name="title" class="form-control" placeholder="e.g. Senior Frontend Architect" required>
+                        </div>
+                        
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+                            <div class="form-group">
+                                <label class="form-label">Job Location</label>
+                                <select name="location" class="form-control" required>
+                                    <option value="Remote">Remote</option>
+                                    <option value="Delhi">Delhi</option>
+                                    <option value="Bangalore">Bangalore</option>
+                                    <option value="Hyderabad">Hyderabad</option>
+                                    <option value="Pune">Pune</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Employment Type</label>
+                                <select name="type" class="form-control" required>
+                                    <option value="Full-time">Full-Time</option>
+                                    <option value="Contract">Contract</option>
+                                    <option value="Part-time">Part-Time</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+                            <div class="form-group">
+                                <label class="form-label">Salary Bracket</label>
+                                <input type="text" name="salary" class="form-control" placeholder="e.g. $90,000 - $110,000" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Required Experience Level</label>
+                                <select name="experience" class="form-control" required>
+                                    <option value="Entry">Entry Level</option>
+                                    <option value="Mid">Mid Level</option>
+                                    <option value="Senior">Senior Level</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Required Skills (Comma separated)</label>
+                            <input type="text" name="skills" class="form-control" placeholder="React, Node.js, TypeScript" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Job Description</label>
+                            <textarea name="description" class="form-control" placeholder="Describe the responsibilities and technical expectations..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="margin-top:10px;">Post Requirement</button>
+                    </form>
+                </div>
+
+                <!-- Tab 2: Manage Job Listings -->
+                <div id="tab-manage" class="portal-tab-content glass-card" style="display:none;">
+                    <h2 style="font-family:var(--font-heading);margin-bottom:20px;">Active Posted Positions</h2>
+                    <div class="dashboard-table-wrapper">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Job Title</th>
+                                    <th>Location</th>
+                                    <th>Job Type</th>
+                                    <th>Posted Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="employer-jobs-tbody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab 3: View Applicants -->
+                <div id="tab-applicants" class="portal-tab-content glass-card" style="display:none;">
+                    <h2 style="font-family:var(--font-heading);margin-bottom:20px;">Review Candidate Applicants</h2>
+                    <div class="dashboard-table-wrapper">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Candidate Name</th>
+                                    <th>Target Role</th>
+                                    <th>Resume Doc</th>
+                                    <th>Date Applied</th>
+                                    <th>Status Select</th>
+                                </tr>
+                            </thead>
+                            <tbody id="employer-apps-tbody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <div class="logo">Manashvi Talent<span class="logo-dot"></span></div>
+                <p class="footer-desc">A premium IT recruitment partner connecting world-class developers with progressive technology projects.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon">LN</a>
+                    <a href="#" class="social-icon">TW</a>
+                    <a href="#" class="social-icon">GH</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="footer-title">For Candidates</h4>
+                <ul class="footer-links">
+                    <li><a href="jobs.html">Search Jobs</a></li>
+                    <li><a href="candidates.html">Candidate Workspace</a></li>
+                    <li><a href="login.html">Login Portal</a></li>
+                    <li><a href="blog.html">Interview Guides</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">For Employers</h4>
+                <ul class="footer-links">
+                    <li><a href="employers.html">Post a Job</a></li>
+                    <li><a href="services.html">Staffing Services</a></li>
+                    <li><a href="contact.html">Request Sourcing</a></li>
+                    <li><a href="about.html">Recruitment Timeline</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Office Contacts</h4>
+                <ul class="footer-contact">
+                    <li>📍 Connaught Place, New Delhi, 110001</li>
+                    <li>✉️ info@manashvitalent.in</li>
+                    <li>📞 +91 11 4050 9988</li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>&copy; 2026 Manashvi Talent Solutions. All rights reserved.</span>
+            <span>Made with precision for modern tech hiring.</span>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/jobs.js"></script>
+    <script>
+        let employerUser = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initEmployerSession();
+            setupPostingForm();
+        });
+
+        function initEmployerSession() {
+            let session = JSON.parse(localStorage.getItem('currentUser'));
+            if (!session || session.role !== 'employer') {
+                const defaultEmployer = {
+                    email: "employer@manashvitalent.in",
+                    name: "Saroja Beedam",
+                    company: "Manashvi Talent Solutions",
+                    role: "employer"
+                };
+                localStorage.setItem('currentUser', JSON.stringify(defaultEmployer));
+                session = defaultEmployer;
+            }
+            
+            employerUser = session;
+            
+            document.getElementById('employer-display-company').textContent = employerUser.company;
+            document.getElementById('employer-display-name').textContent = employerUser.name;
+            
+            renderPostedJobsList();
+            renderApplicantsList();
+        }
+
+        // Tab switches
+        function switchEmployerTab(tabName) {
+            document.querySelectorAll('.portal-tab-content').forEach(tab => {
+                tab.style.display = 'none';
+            });
+            document.getElementById(`tab-${tabName}`).style.display = 'block';
+            
+            const menuItems = document.querySelectorAll('.portal-menu-item');
+            menuItems.forEach(item => item.classList.remove('active'));
+            
+            const activeIdx = ['post', 'manage', 'applicants'].indexOf(tabName);
+            if (activeIdx > -1) {
+                menuItems[activeIdx].classList.add('active');
+            }
+        }
+
+        // Post Job Form Submit Hook
+        function setupPostingForm() {
+            const form = document.getElementById('post-job-form');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const fd = new FormData(form);
+                const skillStr = fd.get('skills');
+                const skillsArr = skillStr.split(',').map(s => s.trim()).filter(s => s !== '');
+                
+                const newJob = {
+                    title: fd.get('title'),
+                    company: employerUser.company,
+                    location: fd.get('location'),
+                    type: fd.get('type'),
+                    salary: fd.get('salary'),
+                    experience: fd.get('experience'),
+                    skills: skillsArr,
+                    description: fd.get('description')
+                };
+                
+                const result = addJob(newJob);
+                if (result) {
+                    window.showToast("Job requirements published successfully!");
+                    form.reset();
+                    
+                    // Refresh tabs data
+                    renderPostedJobsList();
+                    switchEmployerTab('manage');
+                }
+            });
+        }
+
+        // Render Posted vacancy Table
+        function renderPostedJobsList() {
+            const tbody = document.getElementById('employer-jobs-tbody');
+            if (!tbody) return;
+            
+            const jobs = getJobs();
+            // Filter jobs matching employer's company name
+            const myJobs = jobs.filter(j => j.company === employerUser.company);
+            
+            tbody.innerHTML = '';
+            
+            if (myJobs.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align:center;padding:25px;color:var(--text-muted);">
+                            No jobs published by your company yet.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            myJobs.forEach(job => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${job.title}</strong></td>
+                    <td>${job.location}</td>
+                    <td>${job.type}</td>
+                    <td>${job.date || '2026-05-28'}</td>
+                    <td><span class="badge-status badge-offered">Active</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Render Applicants list
+        function renderApplicantsList() {
+            const tbody = document.getElementById('employer-apps-tbody');
+            if (!tbody) return;
+            
+            const applications = JSON.parse(localStorage.getItem('applications')) || [];
+            // Filter applicants seeking positions with employer's company
+            const myApplicants = applications.filter(a => a.company === employerUser.company || !a.company);
+            
+            tbody.innerHTML = '';
+            
+            if (myApplicants.length === 0) {
+                // Populate default applicant row if empty
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align:center;padding:25px;color:var(--text-muted);">
+                            No candidates have applied to your job postings yet.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            myApplicants.forEach(app => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>
+                        <div style="font-weight:600;">${app.candidateName}</div>
+                        <div style="font-size:0.75rem;color:var(--text-muted);">${app.candidateEmail}</div>
+                    </td>
+                    <td>${app.jobTitle}</td>
+                    <td><a href="#" style="color:var(--primary);" onclick="event.preventDefault(); window.showToast('Downloading: ${app.resumeName}')">📄 ${app.resumeName}</a></td>
+                    <td>${app.applyDate || '2026-05-28'}</td>
+                    <td>
+                        <select onchange="updateApplicantAssessmentStatus('${app.id}', this.value)" style="padding:4px 8px;border-radius:4px;border:1px solid var(--border-color);background:var(--bg-glass-input);color:var(--text-primary);font-size:0.85rem;">
+                            <option value="Applied" ${app.status === 'Applied' ? 'selected' : ''}>Applied</option>
+                            <option value="Interview Scheduled" ${app.status === 'Interview Scheduled' ? 'selected' : ''}>Interview</option>
+                            <option value="Shortlisted" ${app.status === 'Shortlisted' ? 'selected' : ''}>Shortlist</option>
+                            <option value="Offered" ${app.status === 'Offered' ? 'selected' : ''}>Offer</option>
+                            <option value="Rejected" ${app.status === 'Rejected' ? 'selected' : ''}>Reject</option>
+                        </select>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function updateApplicantAssessmentStatus(appId, newStatus) {
+            const apps = JSON.parse(localStorage.getItem('applications')) || [];
+            const idx = apps.findIndex(a => a.id === appId);
+            if (idx > -1) {
+                apps[idx].status = newStatus;
+                localStorage.setItem('applications', JSON.stringify(apps));
+                window.showToast(`Candidate status updated to: ${newStatus}`);
+                renderApplicantsList();
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manashvi Talent Solutions | Premium IT Staffing & Recruitment</title>
+    <meta name="description" content="Manashvi Talent connects global tech businesses with top-tier engineering talent. We offer IT Sourcing, Contract Hiring, RPO, and Executive Sourcing.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- Loading Spinner -->
+    <div class="loader-overlay" id="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Gradient Mesh Background -->
+    <div class="gradient-bg">
+        <div class="gradient-sphere-1"></div>
+        <div class="gradient-sphere-2"></div>
+    </div>
+
+    <!-- Sticky Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo" onclick="window.location.href='index.html'">
+                Manashvi Talent<span class="logo-dot"></span>
+            </div>
+            
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="about.html" class="nav-link">About Us</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="jobs.html" class="nav-link">Jobs</a></li>
+                <li><a href="blog.html" class="nav-link">Insights</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+
+            <div class="nav-controls">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
+                    <!-- Moon Icon -->
+                    <svg class="moon-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    <!-- Sun Icon -->
+                    <svg class="sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m2.828-9.9a5 5 0 11-7.07 7.07 5 5 0 017.07-7.07z"></path></svg>
+                </button>
+                
+                <button class="hamburger" id="hamburger" aria-label="Mobile Navigation Toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge">⚡ Next-Gen Sourcing Agency</div>
+                <h1 class="hero-title">Connecting Top <span class="gradient-text">Manashvi Talent</span> with Global Companies</h1>
+                <p class="hero-desc">We are a premier IT staffing and recruitment consultancy. We match outstanding engineers, developers, and product minds with high-growth companies.</p>
+                <div class="hero-actions">
+                    <a href="jobs.html" class="btn btn-primary">Explore Jobs</a>
+                    <a href="contact.html" class="btn btn-secondary">Request Staffing</a>
+                </div>
+            </div>
+            <div class="hero-image-container">
+                <div class="hero-image-glow"></div>
+                <!-- SVG Vector Graphic for Hero Sourcing -->
+                <svg class="hero-svg" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="250" cy="250" r="180" fill="url(#hero-gradient)" fill-opacity="0.1" stroke="rgba(79, 70, 229, 0.2)" stroke-width="2"/>
+                    <circle cx="250" cy="250" r="120" fill="none" stroke="rgba(6, 182, 212, 0.3)" stroke-width="1.5" stroke-dasharray="10 10"/>
+                    <rect x="210" y="210" width="80" height="80" rx="20" fill="url(#hero-gradient)" filter="drop-shadow(0 10px 20px rgba(79, 70, 229, 0.3))"/>
+                    <path d="M235 250L245 260L265 240" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    
+                    <!-- Floating Nodes -->
+                    <circle cx="120" cy="200" r="25" fill="var(--bg-surface-solid)" stroke="var(--border-color)" stroke-width="2"/>
+                    <circle cx="380" cy="180" r="30" fill="var(--bg-surface-solid)" stroke="var(--border-color)" stroke-width="2"/>
+                    <circle cx="340" cy="360" r="28" fill="var(--bg-surface-solid)" stroke="var(--border-color)" stroke-width="2"/>
+                    <circle cx="160" cy="350" r="22" fill="var(--bg-surface-solid)" stroke="var(--border-color)" stroke-width="2"/>
+                    
+                    <!-- Node Icons (Simple Representation) -->
+                    <text x="113" y="206" fill="var(--primary)" font-weight="bold" font-size="16">JS</text>
+                    <text x="370" y="186" fill="var(--secondary)" font-weight="bold" font-size="16">Py</text>
+                    <text x="330" y="366" fill="var(--accent)" font-weight="bold" font-size="16">PM</text>
+                    <text x="151" y="356" fill="var(--text-primary)" font-weight="bold" font-size="16">UI</text>
+
+                    <!-- Connection Lines -->
+                    <line x1="210" y1="250" x2="145" y2="200" stroke="var(--border-color)" stroke-width="1.5"/>
+                    <line x1="290" y1="250" x2="350" y2="180" stroke="var(--border-color)" stroke-width="1.5"/>
+                    <line x1="270" y1="290" x2="340" y2="332" stroke="var(--border-color)" stroke-width="1.5"/>
+                    
+                    <defs>
+                        <linearGradient id="hero-gradient" x1="0" y1="0" x2="500" y2="500" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#4f46e5"/>
+                            <stop offset="1" stop-color="#06b6d4"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Counter Section -->
+    <section class="stats-section">
+        <div class="container stats-grid">
+            <div class="stat-item">
+                <div class="stat-number" id="stat-1" data-count="98" data-suffix="%">0%</div>
+                <div class="stat-label">Placement Success Rate</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="stat-2" data-count="240" data-suffix="+">0+</div>
+                <div class="stat-label">Active Global Clients</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="stat-3" data-count="1500" data-suffix="+">0+</div>
+                <div class="stat-label">Candidates Placed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="stat-4" data-count="15" data-suffix="M+">0M+</div>
+                <div class="stat-label">Salary Packages Secured</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted Companies Slide -->
+    <section class="companies-section">
+        <div class="container">
+            <div style="text-align:center;margin-bottom:20px;font-size:0.9rem;text-transform:uppercase;color:var(--text-muted);font-weight:600;letter-spacing:1px;">Trusted by Global Innovators</div>
+            <div class="companies-slider">
+                <div class="companies-track">
+                    <span class="company-logo">🌐 TechCorp</span>
+                    <span class="company-logo">🚀 RocketSoft</span>
+                    <span class="company-logo">🛡️ SecureNet</span>
+                    <span class="company-logo">🧬 BioLink</span>
+                    <span class="company-logo">💳 PaySwift</span>
+                    <span class="company-logo">⚡ EnergyGo</span>
+                    <!-- Duplicate for infinite effect -->
+                    <span class="company-logo">🌐 TechCorp</span>
+                    <span class="company-logo">🚀 RocketSoft</span>
+                    <span class="company-logo">🛡️ SecureNet</span>
+                    <span class="company-logo">🧬 BioLink</span>
+                    <span class="company-logo">💳 PaySwift</span>
+                    <span class="company-logo">⚡ EnergyGo</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-section">
+        <div class="container why-grid">
+            <div>
+                <span class="section-subtitle">Why Manashvi Talent</span>
+                <h2 class="section-title" style="text-align:left;margin-bottom:20px;">Precision Staffing for High-Performing Teams</h2>
+                <p style="color:var(--text-secondary);margin-bottom:30px;">We leverage deep technical interviewing and structured sourcing networks to screen out low-quality profiles, delivering top-decile matches to clients within 72 hours.</p>
+                <a href="about.html" class="btn btn-outline">Read Success Stories</a>
+            </div>
+            <div class="why-card-grid">
+                <div class="glass-card why-card">
+                    <div style="font-size:2rem;margin-bottom:10px;">🎯</div>
+                    <h3 style="font-family:var(--font-heading);font-weight:600;margin-bottom:10px;">Pre-Screened Talent</h3>
+                    <p style="font-size:0.9rem;color:var(--text-secondary);">We conduct internal technical validation tests before sending profiles to clients.</p>
+                </div>
+                <div class="glass-card why-card">
+                    <div style="font-size:2rem;margin-bottom:10px;">⚡</div>
+                    <h3 style="font-family:var(--font-heading);font-weight:600;margin-bottom:10px;">72hr Turnaround</h3>
+                    <p style="font-size:0.9rem;color:var(--text-secondary);">Recieve qualified candidate matches for critical openings in under 3 days.</p>
+                </div>
+                <div class="glass-card why-card">
+                    <div style="font-size:2rem;margin-bottom:10px;">💼</div>
+                    <h3 style="font-family:var(--font-heading);font-weight:600;margin-bottom:10px;">Flexible Models</h3>
+                    <p style="font-size:0.9rem;color:var(--text-secondary);">Contract, Contract-to-Hire, and Permanent Sourcing solutions matching your growth cycles.</p>
+                </div>
+                <div class="glass-card why-card">
+                    <div style="font-size:2rem;margin-bottom:10px;">🔒</div>
+                    <h3 style="font-family:var(--font-heading);font-weight:600;margin-bottom:10px;">Risk-Free Sourcing</h3>
+                    <p style="font-size:0.9rem;color:var(--text-secondary);">Get a comprehensive 90-day replacement warranty for every placement made.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Staffing Process Workflow -->
+    <section class="process-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Our Workflow</span>
+                <h2 class="section-title">The Staffing Process Made Simple</h2>
+            </div>
+            <div class="process-grid">
+                <div class="process-card">
+                    <div class="process-number">1</div>
+                    <h3 class="process-title">Brief & Match</h3>
+                    <p class="process-desc">We align on tech stacks, team culture, budget, and growth parameters.</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-number">2</div>
+                    <h3 class="process-title">Deep Sourcing</h3>
+                    <p class="process-desc">We mine active developer groups, portals, and proprietary talent pools.</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-number">3</div>
+                    <h3 class="process-title">Vetting & Screen</h3>
+                    <p class="process-desc">Our recruiting advisors check technical coding capability and soft skills.</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-number">4</div>
+                    <h3 class="process-title">Onboarding</h3>
+                    <p class="process-desc">We coordinate contract signing, checks, and system provisioning.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Slider -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Testimonials</span>
+                <h2 class="section-title">What Our Clients Say</h2>
+            </div>
+            <div class="testimonial-container glass-card">
+                <div class="testimonial-slider" id="testimonial-slider">
+                    <!-- Slide 1 -->
+                    <div class="testimonial-slide">
+                        <p class="testimonial-quote">"Manashvi Talent streamlined our team scaling. They sourced three mid-to-senior React developers within 5 days, all of whom cleared our strict tech-panel review immediately."</p>
+                        <div class="testimonial-author">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&h=150&q=80" alt="Avatar" class="testimonial-avatar">
+                            <span class="testimonial-name">Sanjay Sharma</span>
+                            <span class="testimonial-role">CTO, TechCorp India</span>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="testimonial-slide">
+                        <p class="testimonial-quote">"Their contract-to-hire support gives us maximum agility. Sourcing DevOps candidates was always a nightmare until we partnered with Manashvi Talent."</p>
+                        <div class="testimonial-author">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&h=150&q=80" alt="Avatar" class="testimonial-avatar">
+                            <span class="testimonial-name">Samantha Vance</span>
+                            <span class="testimonial-role">VP Operations, PaySwift</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-nav">
+                    <span class="testimonial-dot active" onclick="setTestimonialSlide(0)"></span>
+                    <span class="testimonial-dot" onclick="setTestimonialSlide(1)"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-banner">
+        <div class="container">
+            <div class="cta-card">
+                <h2>Ready to Hire Top IT Talent?</h2>
+                <p>Gain access to the finest developers and technology managers. Partner with Manashvi Talent and launch your project with high velocity.</p>
+                <div style="display:flex;justify-content:center;gap:15px;flex-wrap:wrap;">
+                    <a href="contact.html" class="btn btn-secondary">Request Call</a>
+                    <a href="jobs.html" class="btn btn-outline" style="border-color:#ffffff;color:#ffffff;">Find Opportunities</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section">
+        <div class="container newsletter-box">
+            <h3 style="font-family:var(--font-heading);font-size:1.6rem;font-weight:600;">Stay Updated on Tech Hiring Trends</h3>
+            <p style="color:var(--text-secondary);font-size:0.95rem;margin-top:5px;">Get our quarterly recruitment reports, salary benchmarks, and sourcing guidelines.</p>
+            <form class="newsletter-form" id="newsletter-form" onsubmit="event.preventDefault(); window.showToast('Thank you for subscribing to our newsletter!'); this.reset();">
+                <input type="email" class="newsletter-input" placeholder="Enter your business email" required>
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <div class="logo">Manashvi Talent<span class="logo-dot"></span></div>
+                <p class="footer-desc">A premium IT recruitment partner connecting world-class developers with progressive technology projects.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon" aria-label="LinkedIn">LN</a>
+                    <a href="#" class="social-icon" aria-label="Twitter">TW</a>
+                    <a href="#" class="social-icon" aria-label="GitHub">GH</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="footer-title">For Candidates</h4>
+                <ul class="footer-links">
+                    <li><a href="jobs.html">Search Jobs</a></li>
+                    <li><a href="candidates.html">Candidate Workspace</a></li>
+                    <li><a href="login.html">Login Portal</a></li>
+                    <li><a href="blog.html">Interview Guides</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">For Employers</h4>
+                <ul class="footer-links">
+                    <li><a href="employers.html">Post a Job</a></li>
+                    <li><a href="services.html">Staffing Services</a></li>
+                    <li><a href="contact.html">Request Sourcing</a></li>
+                    <li><a href="about.html">Recruitment Timeline</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Office Contacts</h4>
+                <ul class="footer-contact">
+                    <li>📍 Connaught Place, New Delhi, 110001</li>
+                    <li>✉️ info@manashvitalent.in</li>
+                    <li>📞 +91 11 4050 9988</li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>&copy; 2026 Manashvi Talent Solutions. All rights reserved.</span>
+            <span>Made with precision for modern tech hiring.</span>
+        </div>
+    </footer>
+
+    <!-- Floating Chatbot Widget -->
+    <div class="chatbot-widget">
+        <button class="chatbot-toggle" id="chat-toggle" aria-label="Open chat assistant">💬</button>
+        <div class="chatbot-window" id="chat-window">
+            <div class="chatbot-header">
+                <div class="chatbot-title">
+                    <span class="chatbot-status"></span>
+                    Manashvi Talent AI Advisor
+                </div>
+                <button class="chatbot-close" id="chat-close">&times;</button>
+            </div>
+            <div class="chatbot-messages" id="chat-messages">
+                <div class="chat-msg bot">Hi there! 👋 I am the Manashvi Talent AI Recruiter. How can I assist you with your hiring or job search today?</div>
+            </div>
+            <div class="chatbot-input-area">
+                <input type="text" class="chatbot-input" id="chat-input" placeholder="Ask about jobs, services, or resume parsing...">
+                <button class="chatbot-send" id="chat-send">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script>
+        // Setup Testimonial Carousel sliding logic
+        function setTestimonialSlide(index) {
+            const slider = document.getElementById('testimonial-slider');
+            const dots = document.querySelectorAll('.testimonial-dot');
+            if (slider) {
+                slider.style.transform = `translateX(-${index * 100}%)`;
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle('active', i === index);
+                });
+            }
+        }
+    </script>
+</body>
+</html>
